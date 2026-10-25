@@ -1,0 +1,69 @@
+.about-hero {
+  background: var(--canopy-950);
+  color: var(--paper-0);
+  padding: 90px 0;
+}
+
+.about-hero .eyebrow {
+  color: var(--amber-300);
+}
+
+.about-hero__inner h1 {
+  color: var(--paper-0);
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  max-width: 700px;
+  margin: 14px 0 22px;
+}
+
+.about-hero__inner p {
+  color: var(--moss-300);
+  max-width: 560px;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.about-values__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.about-value {
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper-0);
+}
+
+.about-value h3 {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.about-value p {
+  color: var(--ink-600);
+  font-size: 0.94rem;
+}
+
+.about-cta {
+  background: var(--paper-100);
+}
+
+.about-cta__inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.about-cta__inner h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  max-width: 500px;
+}
+
+@media (max-width: 800px) {
+  .about-values__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,128 @@
+.dashboard {
+  padding: 56px 0 90px;
+}
+
+.dashboard h1 {
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  margin: 10px 0 6px;
+}
+
+.dashboard__sub {
+  color: var(--ink-600);
+  margin-bottom: 30px;
+}
+
+.dashboard__empty {
+  padding: 60px 40px;
+  text-align: center;
+  max-width: 480px;
+  margin: 20px auto;
+}
+
+.dashboard__empty h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.dashboard__empty p {
+  color: var(--ink-600);
+  margin-bottom: 24px;
+}
+
+.dashboard__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+  margin-top: 20px;
+}
+
+.dashboard__card {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.dashboard__card img {
+  width: 130px;
+  height: 130px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.dashboard__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.dashboard__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.dashboard__top h3 {
+  font-size: 1.1rem;
+}
+
+.dashboard__location,
+.dashboard__dates {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--moss-500);
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.dashboard__cert {
+  font-size: 0.86rem;
+  margin-top: 10px;
+  color: var(--ink-600);
+}
+
+.dashboard__msg {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-400);
+  margin-top: 8px;
+}
+
+.dashboard__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.dashboard__footer span {
+  font-weight: 700;
+  color: var(--canopy-700);
+  font-size: 0.9rem;
+}
+
+.dashboard__cancel {
+  background: none;
+  border: none;
+  color: #93332c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .dashboard__grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard__card {
+    flex-direction: column;
+  }
+  .dashboard__card img {
+    width: 100%;
+    height: 180px;
+  }
+}

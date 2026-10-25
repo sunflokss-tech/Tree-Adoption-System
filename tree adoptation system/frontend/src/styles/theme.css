@@ -1,0 +1,280 @@
+/* ============================================================
+   ROOT & RING — design tokens
+   A tree's age is read in its rings. We borrow that idea as the
+   visual spine of the whole site: circular ring motifs mark
+   growth, progress and stats instead of generic card grids.
+   ============================================================ */
+
+:root {
+  /* ---- color: forest floor, not coffee-shop cream ---- */
+  --canopy-950: #0f2a22;
+  --canopy-900: #16382c;
+  --canopy-700: #1f4b3f;
+  --canopy-600: #2c6350;
+  --moss-500: #5c7a5a;
+  --moss-300: #a9bfa2;
+  --bark-700: #6b4a34;
+  --bark-400: #a9805f;
+  --amber-500: #d9a441;
+  --amber-300: #eecb8a;
+  --paper-0: #fffdf7;
+  --paper-50: #f6f4e9;
+  --paper-100: #eeecdd;
+  --ink-900: #1b1b16;
+  --ink-600: #4a4a3f;
+  --ink-400: #78786a;
+
+  --line: rgba(27, 27, 22, 0.12);
+  --shadow-soft: 0 12px 30px -18px rgba(15, 42, 34, 0.45);
+  --shadow-lift: 0 20px 45px -20px rgba(15, 42, 34, 0.55);
+
+  /* ---- type ---- */
+  --font-display: "Fraunces", "Iowan Old Style", serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+
+  /* ---- shape & rhythm ---- */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --ring: 1px solid var(--line);
+  --container-w: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper-50);
+  color: var(--ink-900);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--canopy-950);
+  line-height: 1.12;
+  margin: 0;
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  background: var(--amber-300);
+  color: var(--ink-900);
+}
+
+:focus-visible {
+  outline: 3px solid var(--amber-500);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-w);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.section {
+  padding: 96px 0;
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 64px 0;
+  }
+  .container {
+    padding: 0 20px;
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--moss-500);
+  letter-spacing: 0.02em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--canopy-700);
+  color: var(--paper-0);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-primary:hover {
+  background: var(--canopy-950);
+  box-shadow: var(--shadow-lift);
+}
+
+.btn-amber {
+  background: var(--amber-500);
+  color: var(--ink-900);
+  box-shadow: 0 12px 30px -18px rgba(217, 164, 65, 0.7);
+}
+
+.btn-amber:hover {
+  background: #c8932f;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--canopy-950);
+  border: 1.5px solid var(--line);
+}
+
+.btn-ghost:hover {
+  border-color: var(--canopy-700);
+  background: rgba(31, 75, 63, 0.06);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.badge-available {
+  background: rgba(44, 99, 80, 0.12);
+  color: var(--canopy-700);
+}
+
+.badge-adopted {
+  background: rgba(217, 164, 65, 0.18);
+  color: #9a6c17;
+}
+
+.badge-reserved {
+  background: rgba(107, 74, 52, 0.14);
+  color: var(--bark-700);
+}
+
+.card {
+  background: var(--paper-0);
+  border: var(--ring);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.field label {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink-600);
+}
+
+.field input,
+.field select,
+.field textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line);
+  background: var(--paper-0);
+  color: var(--ink-900);
+  transition: border-color 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--canopy-600);
+}
+
+.field small {
+  color: #b3413a;
+  font-size: 0.8rem;
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  margin-bottom: 16px;
+}
+
+.alert-error {
+  background: #fbeae9;
+  color: #93332c;
+  border: 1px solid #f2c9c6;
+}
+
+.alert-success {
+  background: #e9f3ea;
+  color: var(--canopy-950);
+  border: 1px solid #c9dfc9;
+}
